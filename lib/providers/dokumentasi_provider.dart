@@ -80,4 +80,21 @@ class DokumentasiProvider extends ChangeNotifier {
     _daftarFoto.removeWhere((foto) => foto.id == id);
     notifyListeners();
   }
+
+  void ubahJudul(String id, String judulBaru) {
+    final indeks = _daftarFoto.indexWhere((foto) => foto.id == id);
+    if (indeks == -1) return;
+    _daftarFoto[indeks] = _daftarFoto[indeks].copyWith(judul: judulBaru);
+    notifyListeners();
+  }
+
+  void hapusBanyak(Set<String> ids) {
+    _daftarFoto.removeWhere((foto) => ids.contains(foto.id));
+    notifyListeners();
+  }
+
+  void tambahFoto(FotoDokumentasi foto) {
+    _daftarFoto.insert(0, foto);
+    notifyListeners();
+  }
 }
